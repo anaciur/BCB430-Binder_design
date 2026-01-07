@@ -1,0 +1,62 @@
+<scanprosite_response>
+	<anti-timeout></anti-timeout>
+	<matchset xmlns="urn:expasy:scanprosite" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:expasy:scanprosite http://expasy.org/tools/scanprosite/scanprosite.xsd" n_match="8" n_seq="1">
+		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>206</start>
+			<stop>410</stop>
+			<signature_ac>PS50297</signature_ac>
+			<score>46.660</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>223</start>
+			<stop>256</stop>
+			<signature_ac>PS50088</signature_ac>
+			<score>8.736</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>257</start>
+			<stop>289</stop>
+			<signature_ac>PS50088</signature_ac>
+			<score>10.179</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>324</start>
+			<stop>356</stop>
+			<signature_ac>PS50088</signature_ac>
+			<score>9.805</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>357</start>
+			<stop>389</stop>
+			<signature_ac>PS50088</signature_ac>
+			<score>10.686</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>546</start>
+			<stop>605</stop>
+			<signature_ac>PS50002</signature_ac>
+			<score>22.571</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>646</start>
+			<stop>740</stop>
+			<signature_ac>PS50106</signature_ac>
+			<score>12.968</score>
+			<level>0</level>
+		</match>		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>1743</start>
+			<stop>1806</stop>
+			<signature_ac>PS50105</signature_ac>
+			<score>18.484</score>
+			<level>0</level>
+		</match>
+	</matchset>
+</scanprosite_response>

@@ -1,0 +1,5 @@
+Accession: Q9BYB0
+Entry name: SHAN3_HUMAN
+Input query: Q9BYB0
+Length: 1806
+Downloaded: 2026-01-06T13:54:31.252828
