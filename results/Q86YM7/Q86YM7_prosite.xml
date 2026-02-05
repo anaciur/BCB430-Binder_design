@@ -1,0 +1,13 @@
+<scanprosite_response>
+	<anti-timeout></anti-timeout>
+	<matchset xmlns="urn:expasy:scanprosite" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:expasy:scanprosite http://expasy.org/tools/scanprosite/scanprosite.xsd" n_match="1" n_seq="1">
+		<match>
+			<sequence_ac>USERSEQ1</sequence_ac>
+			<start>1</start>
+			<stop>110</stop>
+			<signature_ac>PS50229</signature_ac>
+			<score>21.764</score>
+			<level>0</level>
+		</match>
+	</matchset>
+</scanprosite_response>

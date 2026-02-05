@@ -1,0 +1,5 @@
+Accession: Q86YM7
+Entry name: HOME1_HUMAN
+Input query: Q86YM7
+Length: 354
+Downloaded: 2026-01-22T17:52:24.049809
