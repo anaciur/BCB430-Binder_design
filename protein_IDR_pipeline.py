@@ -192,7 +192,7 @@ def save_idr_table(idrs, out_path: str, acc: str, name: str, length: int):
     IDR    Start    End    Length    Average_IUPRED
     """
     with open(out_path, "w") as f:
-        f.write(f"# UniProt: {acc}\tName: {name}\tLength: {length}\n")
+        #f.write(f"# UniProt: {acc}\tName: {name}\tLength: {length}\n")
         f.write("IDR\tStart\tEnd\tLength\tAverage_IUPRED\n")
         for row in idrs:
             f.write(
