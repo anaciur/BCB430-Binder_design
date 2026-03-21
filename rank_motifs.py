@@ -1,4 +1,3 @@
-import math
 import pandas as pd
 from protein_IDR_pipeline import parse_iupred_file
 
