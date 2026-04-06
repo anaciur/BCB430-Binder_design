@@ -1,0 +1,130 @@
+IDR & SLiM Identification Pipeline
+Overview
+
+This repository contains a semi-automated Python pipeline for identifying short linear motifs (SLiMs) located within intrinsically disordered regions (IDRs) of proteins.
+
+The goal is to prioritize motifs that are:
+
+Located in disordered regions
+Computationally predicted to be functionally relevant
+Likely to act as binding sites for protein–protein interactions
+Requirements:
+- Python ≥ 3.8
+- Internet access
+
+
+External tools/databases:
+
+UniProt: https://www.uniprot.org/uniprotkb?query=
+
+IUPred2A: https://iupred3.elte.hu/
+ELM database: http://elm.eu.org/
+
+
+Follow the steps below to run the pipeline.
+
+Step 1 — Input Protein Identifier
+
+Run the Python script protein_IDR_pipeline.py in the main-pipeline folder.
+Enter a valid protein identifier when prompted.
+
+What happens:
+
+The pipeline queries UniProt
+The canonical protein sequence is retrieved
+A results directory is created automatically
+
+Step 2 — Sequence Storage
+
+The retrieved sequence is saved as:
+/results/<protein_name>/sequence.fasta
+
+Step 3 — Disorder Prediction (Manual Step)
+Open IUPred2A
+Paste the FASTA sequence
+Select “long disorder” mode
+Run prediction
+Download or copy the output
+
+Save the file as:
+
+/results/<protein_name>/iupred_output.txt
+
+Step 4 — IDR Extraction
+
+Run the pipeline.
+The function extract_idrs will:
+
+Read the IUPred output
+Classify residues as disordered if:
+IUPred score > 0.5
+Group consecutive residues into IDRs
+Filter for regions with length ≥ 10 residues
+
+Output:
+
+/results/<protein_name>_IDRs.tsv
+
+Step 5 — SLiM Identification (ELM)
+Open ELM database
+Paste the FASTA sequence
+Submit the query
+Download results
+
+Save as:
+
+/results/<protein_name>/elm_results.tsv
+
+Step 6 — Filter SLiMs Within IDRs
+
+Run the elm_hits_in_idrs.py inside the ELM folder.
+
+The script will:
+
+Compare SLiM positions with IDRs
+Retain only motifs fully contained within IDRs
+
+Output:
+
+/results/<protein_name>/elm_hits_in_idrs.tsv
+
+
+Conceptual Workflow
+
+Protein
+   ↓
+Sequence Retrieval (UniProt)
+   ↓
+Disorder Prediction (IUPred2A)
+   ↓
+IDR Extraction
+   ↓
+SLiM Identification (ELM)
+   ↓
+IDR ∩ SLiM Filtering
+   ↓
+Final Candidate Motifs
+Output
+
+For each protein, the pipeline generates:
+
+sequence.fasta → canonical protein sequence
+iupred_output.txt → disorder prediction output
+idrs.tsv → extracted disordered regions
+elm_results.tsv → predicted SLiMs
+filtered_motifs.tsv → final candidate motifs
+
+The final file contains:
+
+Motif name
+Sequence
+Start/end positions
+Functional annotations
+
+Notes
+
+- IUPred2A and ELM steps are currently manual
+- Disorder threshold is set to 0.5
+- Minimum IDR length is 10 residues
+- File naming and directory structure must be preserved
+
