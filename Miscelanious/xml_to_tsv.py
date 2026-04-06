@@ -40,7 +40,7 @@ def scanprosite_xml_to_tsv(xml_path: str, out_tsv: str,
 
 
 tsv_path = scanprosite_xml_to_tsv(
-    xml_path="results/Q9BYB0/Q9BYB0_prosite.xml",
+    xml_path="../results/Q9BYB0/Q9BYB0_prosite.xml",
     out_tsv="results/Q9BYB0/Q9BYB0_prosite_hits.tsv",
     acc="Q9BYB0",
     name="SHAN3_HUMAN",

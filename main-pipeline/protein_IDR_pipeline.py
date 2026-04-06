@@ -99,7 +99,7 @@ def fetch_uniprot_fasta(query: str, out_root: str = "results"):
         f.write(f"Length: {length}\n")
         f.write(f"Downloaded: {datetime.now().isoformat()}\n")
 
-    print(f"✅ UniProt: {acc} ({entry_name}), length {length} aa")
+    print(f" UniProt: {acc} ({entry_name}), length {length} aa")
     print(f"   FASTA saved to: {fasta_path}")
 
     return acc, entry_name, length, fasta_path, folder
@@ -214,13 +214,13 @@ def extract_idrs(iupred_file: str, acc: str, name: str, length: int, out_folder:
     idrs = find_idrs(residues, threshold=0.5, min_len=10)
 
     if not idrs:
-        print("⚠️ No IDRs found with IUPRED > 0.5 and length ≥ 10.")
+        print(" No IDRs found with IUPRED > 0.5 and length ≥ 10.")
     else:
-        print(f"✅ Found {len(idrs)} IDRs.")
+        print(f" Found {len(idrs)} IDRs.")
 
     out_path = os.path.join(out_folder, f"{acc}_IDRs.tsv")
     save_idr_table(idrs, out_path, acc, name, length)
-    print(f"📄 IDR table saved to: {out_path}")
+    print(f" IDR table saved to: {out_path}")
     return out_path
 
 
@@ -242,7 +242,7 @@ if __name__ == "__main__":
         out_dir=folder,
         basename=acc
     )
-    print(f"📄 PROSITE results saved to: {prosite_xml_path}")
+    print(f" PROSITE results saved to: {prosite_xml_path}")
 
     # --- Existing IUPred manual steps ---
     print("\nNow do IUPred2A manually:")
@@ -260,4 +260,4 @@ if __name__ == "__main__":
         raise FileNotFoundError(f"IUPred file not found: {iupred_path}")
 
     extract_idrs(iupred_path, acc, name, length, folder)
-    print(f"\n🎉 Done. All outputs are under: {folder}")
+    print(f"\n Done. All outputs are under: {folder}")

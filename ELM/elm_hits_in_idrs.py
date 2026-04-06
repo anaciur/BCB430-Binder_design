@@ -2,16 +2,18 @@ import re
 import pandas as pd
 
 ELM_TSV = "elm-results.tsv"
-IDR_FILE = "results/Q9BYB0/Q9BYB0_IDRs.tsv"          # can be .tsv or .csv
+IDR_FILE = "../results/Q9BYB0/Q9BYB0_IDRs.tsv"  # can be .tsv or .csv
 OUT_TSV = "elm_hits_in_idrs.tsv"
 
 # -------- helpers --------
 pos_re = re.compile(r"(\d+)\s*-\s*(\d+)")
 
+
 def clean_columns(df: pd.DataFrame) -> pd.DataFrame:
     # remove whitespace + BOM, normalize
     df.columns = [str(c).replace("\ufeff", "").strip() for c in df.columns]
     return df
+
 
 def read_table_auto(path: str) -> pd.DataFrame:
     """
@@ -20,8 +22,10 @@ def read_table_auto(path: str) -> pd.DataFrame:
     df = pd.read_csv(path, sep=None, engine="python", dtype=str)
     return clean_columns(df)
 
+
 def colmap(df: pd.DataFrame) -> dict:
     return {c.lower(): c for c in df.columns}
+
 
 def require_col(df: pd.DataFrame, wanted: str) -> str:
     """
@@ -33,14 +37,17 @@ def require_col(df: pd.DataFrame, wanted: str) -> str:
         raise KeyError(f"Missing column '{wanted}'. Found columns: {list(df.columns)}")
     return m[key]
 
+
 def parse_intervals(positions_cell: str):
     return [(int(a), int(b)) for a, b in pos_re.findall(positions_cell or "")]
+
 
 def split_instances(instances_cell: str):
     s = (instances_cell or "").strip()
     if not s:
         return []
     return [x.strip() for x in s.split(",") if x.strip()]
+
 
 def find_idr_containing_interval(start: int, end: int, idr_df: pd.DataFrame):
     hit = idr_df[(idr_df["Start"] <= start) & (idr_df["End"] >= end)]
@@ -50,6 +57,7 @@ def find_idr_containing_interval(start: int, end: int, idr_df: pd.DataFrame):
     hit["Span"] = hit["End"] - hit["Start"]
     best = hit.sort_values("Span").iloc[0]
     return best.to_dict()
+
 
 # -------- load ELM hits --------
 elm = pd.read_csv(ELM_TSV, sep="\t", dtype=str).fillna("")
@@ -143,4 +151,3 @@ for col in ["Elm Description", "Cell Compartment", "Pattern"]:
 
 with open("elm_hits_in_idrs.pretty.txt", "w", encoding="utf-8") as f:
     f.write(pretty.to_string(index=False))
-
